@@ -52,7 +52,7 @@ pipeline {
 		
 		stage('Archive') {
 			steps {
-				archiveArtifacts antifacts: 'app.tar.gz', fingerprint: true
+				archiveArtifacts artifacts: 'app.tar.gz', fingerprint: true
 			}
 		}
 	}
