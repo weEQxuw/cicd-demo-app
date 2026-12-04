@@ -109,11 +109,11 @@ pipeline {
         success {
             echo 'BUILD SUCCESS'
             sh '''
-                echo "Build: ${env.BUILD_NUMBER}" > build-info.txt
-                echo "SHA: ${env.COMMIT_SHA}" >> build-info.txt
-                echo "Branch: ${params.GIT_BRANCH}" >> build-info.txt
-                echo "Image: student-app:${env.IMAGE_TAG}" >> build-info.txt
-                echo "Port: ${params.APP_PORT}" >> build-info.txt
+                echo "Build: ${BUILD_NUMBER}" > build-info.txt
+                echo "SHA: ${COMMIT_SHA}" >> build-info.txt
+                echo "Branch: ${GIT_BRANCH}" >> build-info.txt
+                echo "Image: student-app:${IMAGE_TAG}" >> build-info.txt
+                echo "Port: ${APP_PORT}" >> build-info.txt
             '''
             archiveArtifacts artifacts: 'build-info.txt, coverage.xml', fingerprint: true
         }
