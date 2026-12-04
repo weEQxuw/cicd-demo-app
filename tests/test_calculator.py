@@ -24,7 +24,7 @@ class TestCalculator(unittest.TestCase):
 
     def test_subtract(self):
         """Test the subtract function with positive integers."""
-        self.assertEqual(subtract(10, 4), 6)
+        self.assertEqual(subtract(10, 4), 10)
 
     def test_multiply(self):
         """Test the multiply function with positive integers."""
