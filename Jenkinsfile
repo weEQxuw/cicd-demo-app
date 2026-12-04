@@ -55,7 +55,6 @@ pipeline {
         stage('Lint') {
             steps {
                 sh '''
-                    pip install flake8
                     flake8 src tests || true
                 '''
             }
@@ -67,7 +66,6 @@ pipeline {
             }
             steps {
                 sh '''
-                    pip install coverage
                     coverage run -m unittest discover -s tests -v
                     coverage xml -o coverage.xml
                 '''
@@ -89,7 +87,6 @@ pipeline {
             }
             steps {
                 sh '''
-                    pip install ansible docker
                     ansible-playbook ansible/deploy.yml \
                         --extra-vars "image_tag=${IMAGE_TAG} APP_PORT=${params.APP_PORT}"
                 '''
