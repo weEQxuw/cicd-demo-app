@@ -66,8 +66,8 @@ pipeline {
             }
             steps {
                 sh '''
-                    coverage run -m unittest discover -s tests -v
-                    coverage xml -o coverage.xml
+                    python3 -m coverage run -m unittest discover -s tests -v
+                    python3 -m coverage xml -o coverage.xml
                 '''
             }
         }
