@@ -1,0 +1,36 @@
+---
+- name: Deploy student-app container
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars:
+    image_name: "student-app"
+    container_name: "student-app"
+    app_port: "{{ APP_PORT | default('18080') }}"
+
+  tasks:
+    - name: Stop and remove existing container
+      community.docker.docker_container:
+        name: "{{ container_name }}"
+        state: absent
+        force_kill: true
+
+    - name: Create and start new container
+      community.docker.docker_container:
+        name: "{{ container_name }}"
+        image: "{{ image_name }}:{{ image_tag }}"
+        state: started
+        restart_policy: unless-stopped
+        ports:
+          - "127.0.0.1:{{ app_port }}:8080"
+
+    - name: Wait for application to be ready
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:{{ app_port }}/health"
+        return_content: true
+        status_code: 200
+      register: health_check
+      until: health_check.status == 200 and health_check.json.status == "ok"
+      retries: 10
+      delay: 2

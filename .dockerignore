@@ -1,0 +1,14 @@
+.git
+.venv
+__pycache__
+*.pyc
+*.pyo
+coverage.xml
+.pytest_cache
+.vscode
+.idea
+*.tar.gz
+build-info.txt
+app.tar.gz
+.coveragerc
+.flake8
