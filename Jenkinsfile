@@ -88,7 +88,7 @@ pipeline {
             steps {
                 sh '''
                     ansible-playbook ansible/deploy.yml \
-                        --extra-vars "image_tag=${IMAGE_TAG} APP_PORT=${params.APP_PORT}"
+                        --extra-vars "image_tag=${IMAGE_TAG} APP_PORT=${APP_PORT}"
                 '''
             }
         }
@@ -99,7 +99,7 @@ pipeline {
             }
             steps {
                 sh '''
-                    curl --fail http://127.0.0.1:${params.APP_PORT}/health
+                    curl --fail http://127.0.0.1:${APP_PORT}/health
                 '''
             }
         }
