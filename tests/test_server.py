@@ -13,8 +13,8 @@ from server import CalculatorHandler
 class TestHTTPServer(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.port = 18082
-        cls.server = HTTPServer(('127.0.0.1', cls.port), CalculatorHandler)
+        cls.server = HTTPServer(('127.0.0.1', 0), CalculatorHandler)
+        cls.port = cls.server.server_address[1]
         cls.thread = threading.Thread(target=cls.server.serve_forever)
         cls.thread.daemon = True
         cls.thread.start()
