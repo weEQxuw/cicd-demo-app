@@ -10,13 +10,7 @@
     app_port: "{{ APP_PORT | default('18080') }}"
 
   tasks:
-    - name: Stop and remove existing container
-      community.docker.docker_container:
-        name: "{{ container_name }}"
-        state: absent
-        force_kill: true
-
-    - name: Create and start new container
+    - name: Ensure container is running with correct image
       community.docker.docker_container:
         name: "{{ container_name }}"
         image: "{{ image_name }}:{{ image_tag }}"
